@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DemoChat Edu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-card">
+          <p class="eyebrow">Demo educativa</p>
+          <h1>DemoChat Edu</h1>
+          <p class="brand-copy">
+            Prototipo inspirado en apps de mensajería para explicar interfaces,
+            estados y simulación de conversaciones, sin clonar WhatsApp ni usar
+            servicios reales.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h2>Qué demuestra</h2>
+          <ul>
+            <li>Lista de conversaciones</li>
+            <li>Mensajes salientes y entrantes</li>
+            <li>Estados: enviado, entregado y leído</li>
+            <li>Búsqueda local y cambio de tema</li>
+          </ul>
+        </div>
+
+        <div class="feature-card warning-card">
+          <h2>Uso responsable</h2>
+          <p>
+            Este proyecto es solo para aprendizaje. No replica branding, APIs,
+            cifrado ni autenticación de WhatsApp.
+          </p>
+        </div>
+      </aside>
+
+      <main class="phone-frame">
+        <section class="phone-app">
+          <header class="app-header">
+            <div>
+              <p class="eyebrow">Interfaz simulada</p>
+              <h2>Mensajería educativa</h2>
+            </div>
+            <button id="themeToggle" class="ghost-button" type="button">
+              Cambiar tema
+            </button>
+          </header>
+
+          <div class="app-body">
+            <section class="chat-list-panel">
+              <label class="search-box">
+                <span>Buscar</span>
+                <input id="searchInput" type="search" placeholder="Buscar conversación" />
+              </label>
+              <div id="chatList" class="chat-list" aria-label="Lista de conversaciones"></div>
+            </section>
+
+            <section class="conversation-panel">
+              <header class="conversation-header">
+                <div>
+                  <h3 id="conversationName">Selecciona una conversación</h3>
+                  <p id="conversationStatus">Simulación local sin red</p>
+                </div>
+                <span class="status-badge">Modo demo</span>
+              </header>
+
+              <div id="messageThread" class="message-thread" aria-live="polite"></div>
+
+              <form id="messageForm" class="composer">
+                <label class="composer-label" for="messageInput">Mensaje demo</label>
+                <input
+                  id="messageInput"
+                  name="message"
+                  type="text"
+                  maxlength="240"
+                  placeholder="Escribe un mensaje de demostración"
+                  required
+                />
+                <button type="submit">Enviar</button>
+              </form>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="chatItemTemplate">
+      <button class="chat-item" type="button">
+        <div class="avatar"></div>
+        <div class="chat-item-copy">
+          <div class="chat-item-topline">
+            <strong class="chat-name"></strong>
+            <span class="chat-time"></span>
+          </div>
+          <div class="chat-item-bottomline">
+            <span class="chat-preview"></span>
+            <span class="chat-unread"></span>
+          </div>
+        </div>
+      </button>
+    </template>
+
+    <template id="messageTemplate">
+      <article class="message-bubble">
+        <p class="message-text"></p>
+        <div class="message-meta">
+          <span class="message-time"></span>
+          <span class="message-state"></span>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
